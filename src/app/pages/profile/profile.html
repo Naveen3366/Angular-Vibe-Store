@@ -1,0 +1,28 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <img [src]="auth.user()?.avatar" alt="Avatar" class="avatar">
+    <h2>Welcome, {{ auth.user()?.name }}</h2>
+    <p>{{ auth.user()?.email }}</p>
+  </div>
+
+  <div class="address-section">
+    <h3>Delivery Address</h3>
+    <form (submit)="updateProfile()">
+      <div class="form-grid">
+        <input [(ngModel)]="addressForm.phone" name="phone" placeholder="Phone Number" required>
+        <input [(ngModel)]="addressForm.addressLine" name="address" placeholder="Flat/House No, Building" required>
+        <input [(ngModel)]="addressForm.landmark" name="landmark" placeholder="Landmark (Optional)">
+        <input [(ngModel)]="addressForm.city" name="city" placeholder="City" required>
+        <input [(ngModel)]="addressForm.state" name="state" placeholder="State" required>
+        <input [(ngModel)]="addressForm.pincode" name="pincode" placeholder="Pincode" required>
+      </div>
+      
+      <div class="action-buttons">
+        <button type="submit" class="save-btn">Save Address</button>
+        @if (auth.address()) {
+          <button type="button" class="delete-btn" (click)="clearAddress()">Delete Address</button>
+        }
+      </div>
+    </form>
+  </div>
+</div>

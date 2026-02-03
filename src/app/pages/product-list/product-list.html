@@ -1,0 +1,30 @@
+<div class="search-container">
+  <input 
+    type="text" 
+    placeholder="Search for vibes..." 
+    (input)="onSearch($event)"
+    [value]="searchQuery()"
+  />
+  @if (searchQuery()) {
+    <button class="clear-btn" (click)="searchQuery.set('')">✕</button>
+  }
+</div>
+
+<div class="product-grid">
+  @if (productsResource.isLoading()) {
+    <div class="loading">
+      {{ searchQuery() ? 'Searching for vibes...' : 'Loading products...' }}
+    </div>
+  } @else {
+    @for (product of productsResource.value(); track product.id) {
+      <app-product-card 
+        [product]="product" 
+        (addToCart)="store.addToCart($event)" />
+    } @empty {
+      <div class="no-results">
+        <p>No products found for "{{ searchQuery() }}"</p>
+        <button (click)="searchQuery.set('')">Clear Search</button>
+      </div>      
+    }
+  }
+</div>

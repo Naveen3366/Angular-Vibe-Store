@@ -1,0 +1,22 @@
+<div class="card"> <div class="image-container" [routerLink]="['/product', product().id]">
+      <img [src]="product().images[0]" [alt]="product().title" loading="lazy" />
+    </div>
+    
+    <div class="card-content">
+      <h3 class="product-title" [routerLink]="['/product', product().id]">
+        {{ product().title }}
+      </h3>
+      
+      <div class="card-footer">
+        <span class="price">{{ product().price | currency }}</span>
+        <button class="add-btn" (click)="$event.stopPropagation(); addToCart.emit(product())">
+          Add to Cart
+        </button>
+      </div>
+
+      <button class="details-link" [routerLink]="['/product', product().id]">
+        View Details 
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+</div>

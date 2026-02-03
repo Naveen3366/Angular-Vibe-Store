@@ -1,0 +1,93 @@
+/* Container to center content and prevent ultra-wide stretching */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Header styling based on your "New Arrivals" screenshot */
+.list-header {
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.list-header h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 0.5rem 0;
+  color: #000;
+}
+
+.list-header p {
+  color: #666;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+/* The Grid: This controls the layout of the product cards */
+.product-grid {
+  display: grid;
+  /* Automatically creates as many 280px columns as can fit */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem; /* Large gaps for a premium feel */
+  align-items: start;
+}
+
+/* Styling for loading and empty states */
+.skeleton-container, 
+.empty-state {
+  grid-column: 1 / -1; /* Spans the full width of the grid */
+  text-align: center;
+  padding: 5rem 2rem;
+  background: #f9f9f9;
+  border-radius: 16px;
+  color: #888;
+  font-weight: 500;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 640px) {
+  .list-header h1 {
+    font-size: 2.25rem;
+  }
+  
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+}
+
+
+/* Searching Products By Id */
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  background: #f9f9f9;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #000;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.clear-btn {
+  position: absolute;
+  right: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #888;
+}

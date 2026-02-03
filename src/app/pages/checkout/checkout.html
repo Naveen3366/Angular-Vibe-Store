@@ -1,0 +1,54 @@
+<div class="checkout-container">
+  <div class="checkout-grid">
+    
+    <div class="shipping-section">
+      <div class="header-with-back">
+          <a routerLink="/cart" class="back-link">← Back to Cart</a>
+          <h2>Shipping Details</h2>
+      </div>
+      
+      <form (submit)="placeOrder()">        
+        
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input [(ngModel)]="shippingAddress.phone" name="phone" required>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <input [(ngModel)]="shippingAddress.addressLine" name="address" required>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label>City</label>
+            <input [(ngModel)]="shippingAddress.city" name="city" required>
+          </div>
+          <div class="form-group">
+            <label>Pincode</label>
+            <input [(ngModel)]="shippingAddress.pincode" name="pincode" required>
+          </div>
+        </div>
+        
+        <button type="submit" class="place-order-btn" [disabled]="cartStore.items().length === 0">
+          Complete Purchase
+        </button>
+      </form>
+    </div>
+
+    <div class="summary-section">
+      <h3>Order Summary</h3>
+      <div class="items-list">
+        @for (item of cartStore.items(); track item.id) {
+          <div class="summary-item">
+            <span>{{ item.title }}</span>
+            <strong>{{ item.price | currency }}</strong>
+          </div>
+        }
+      </div>
+      <div class="total-bar">
+        <span>Grand Total</span>
+        <span>{{ cartStore.totalPrice() | currency }}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

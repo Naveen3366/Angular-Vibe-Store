@@ -1,5 +1,6 @@
+// src/main.server.ts
 import { BootstrapContext, bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
+import { App } from './app/app'; // Matches the new class name
 import { config } from './app/app.config.server';
 
 const bootstrap = (context: BootstrapContext) =>

@@ -1,0 +1,47 @@
+<div class="container">
+  @if (productResource.value(); as product) {
+    <div class="product-layout">
+      
+      <div class="image-section">
+        @if (product.images && product.images.length > 0) {
+          <img [src]="product.images[0]" [alt]="product.title">
+        } @else {
+          <div class="image-placeholder">No Image Available</div>
+        }
+      </div>
+      
+      <div class="info-section">
+        <nav class="breadcrumb">
+          <a routerLink="/products">Shop</a> / {{ product.category?.name }}
+        </nav>
+        
+        <h1>{{ product.title }}</h1>
+        <p class="price">{{ product.price | currency }}</p>
+        
+        <div class="description">
+          <h3>Description</h3>
+          <p>{{ product.description }}</p>
+        </div>
+
+        <button class="buy-btn" (click)="store.addToCart(product)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  } @else if (productResource.isLoading()) {
+    <div class="loading">Loading product details...</div>
+  }
+
+  <div class="section-divider">
+    <section class="similar-section">
+    <h2>You Might Also Like</h2>
+    <div class="similar-grid">
+        @for (item of similarProductsResource.value() ?? []; track item.id) {
+        <app-product-card 
+            [product]="item" 
+            (addToCart)="store.addToCart($event)" />
+        }
+    </div>
+    </section>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+.container { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+
+.product-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.image-section img {
+  width: 100%;
+  border-radius: 20px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.breadcrumb { color: #888; margin-bottom: 1rem; }
+h1 { font-size: 3rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 1rem; }
+.price { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+.description p { line-height: 1.6; color: #444; margin-bottom: 3rem; }
+
+.buy-btn {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 1.25rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .product-layout { grid-template-columns: 1fr; }
+}
+
+/* src/app/pages/product-detail/product-detail.css */
+.section-divider {
+  margin: 5rem 0;
+  border: 0;
+  border-top: 1px solid #eee;
+}
+
+.similar-section h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+/* Micro-interaction: Smooth scroll when navigating to a similar product */
+:host {
+  scroll-behavior: smooth;
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1/1;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  color: #888;
+  font-weight: 500;
+}
