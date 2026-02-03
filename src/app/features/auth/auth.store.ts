@@ -48,6 +48,8 @@ async login(credentials: any) {
       router.navigate(['/products']);
     },
 
+    //Adding to Git Hub
+    
     // Add this method inside withMethods
 async signUp(userData: any) {
   patchState(store, { loading: true });
